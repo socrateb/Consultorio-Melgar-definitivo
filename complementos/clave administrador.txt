@@ -1,0 +1,92 @@
+usuario melgar
+clave Melgar#2026!
+
+base de Datos enKbCSWuAzyvxJNr 
+
+
+Reseteé claves en la BD local para:
+melgar → Melgar#2026!
+admin → Admin#2026!
+Verifiqué login por API local y ambos responden 200 OK.
+Prueba ahora en tu login local (localhost/...) con:
+
+Usuario: melgar
+Clave: Melgar#2026!
+
+
+
+
+
+
+Arquitectura Offline-First (React + PHP + MySQL)
+                    ┌──────────────────────┐
+                    │       USUARIO        │
+                    └──────────┬───────────┘
+                               │
+                               ▼
+                    ┌──────────────────────┐
+                    │   FRONTEND (React)   │
+                    │  PWA + Base Local    │
+                    └──────────┬───────────┘
+                               │
+        ┌──────────────────────┼──────────────────────┐
+        │                      │                      │
+        ▼                      ▼                      ▼
+┌────────────────┐    ┌────────────────┐    ┌─────────────────┐
+│ Base Local     │    │ Service Worker │    │ Detector de     │
+│ (IndexedDB)    │    │ (Cache App)    │    │ Conexión        │
+│ Ventas offline │    │                │    │ (online/offline)│
+└────────────────┘    └────────────────┘    └─────────────────┘
+        │
+        │ (cuando hay internet)
+        ▼
+┌───────────────────────────────┐
+│        API en PHP             │
+│     /sincronizar_ventas.php   │
+└──────────────┬────────────────┘
+               │
+               ▼
+      ┌──────────────────┐
+      │   MySQL Server   │
+      │  Base de datos   │
+      │     oficial      │
+      └──────────────────┘
+
+
+Arquitectura Profesional (Servidor Maestro en Hosting)
+
+                    🌐 INTERNET
+                        │
+                        ▼
+        ┌────────────────────────────────┐
+        │   ☁ SERVIDOR PRINCIPAL         │
+        │   Hosting (cPanel)             │
+        │   PHP API + MySQL              │
+        └───────────────┬────────────────┘
+                        ▲
+                        │ API REST (JSON)
+                        ▼
+        ┌────────────────────────────────┐
+        │   💻 SERVIDOR LOCAL            │
+        │   XAMPP + MySQL local          │
+        │   Sistema Offline-First        │
+        └────────────────────────────────┘
+
+
+
+
+
+Sincronización bidireccional real: implementar push/pull, tabla de cambios, updated_at, deleted_at y reglas de conflicto.
+
+
+
+
+
+
+
+tecnología 
+ ☁ SERVIDOR PRINCIPAL (Hosting)
+                ↑         ↓
+         Sincronización por API
+                ↑         ↓
+        💻 SERVIDOR LOCAL (XAMPP)

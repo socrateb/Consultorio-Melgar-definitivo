@@ -1,0 +1,77 @@
+.paciente-form {
+  padding: 18px;
+  display: grid;
+  gap: 14px;
+}
+
+.form-grid-2,
+.form-grid-3 {
+  display: grid;
+  gap: 12px;
+}
+
+.form-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.form-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.label {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.textarea {
+  resize: vertical;
+}
+
+.field-error {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.patient-meta {
+  display: grid;
+  gap: 8px;
+}
+
+.patient-meta .card {
+  padding: 14px;
+}
+
+.patient-info {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.patient-info-item .muted {
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.patient-info-item strong {
+  font-weight: 700;
+}
+
+@media (max-width: 980px) {
+  .form-grid-2,
+  .form-grid-3,
+  .patient-info {
+    grid-template-columns: 1fr;
+  }
+}
